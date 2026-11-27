@@ -28,7 +28,7 @@ textarea{min-height:60px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
 .mut{color:var(--mut);font-size:.9rem}.sc{font-size:1.6rem;font-weight:700;color:var(--pri)}
 .tag{display:inline-block;background:var(--acc);color:#222;border-radius:6px;padding:0 7px;font-size:.8rem;font-weight:700}
-.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.85rem}td,th{border:1px solid var(--bd);padding:4px 6px;text-align:left}
+.wrap{overflow-x:auto;margin-bottom:10px}table{border-collapse:collapse;width:100%;font-size:.85rem}td,th{border:1px solid var(--bd);padding:6px 8px;text-align:left}
 </style></head><body>
 <header><h1>🔬 Lab Sains Interaktif Kelas 5</h1><p>UPT SD Negeri Jombok · Tema: Siklus Air</p></header>
 <nav id="nav"></nav>
@@ -157,22 +157,129 @@ SV.forEach((q,i)=>{const d=document.createElement('div');d.className='card';cons
 
 /* ===== Simpan & Guru ===== */
 /* ISI DENGAN URL WEB APP GOOGLE APPS SCRIPT (berakhiran /exec) */
-const SHEET_URL='https://script.google.com/macros/s/AKfycbzq_yFRQWKYtJRuYwm7jUa5J-vsJszK7cKEURIO7uvf8Ra8fnTz1VKroXIiunGa9Up5/exec';
+const SHEET_URL='https://script.google.com/macros/s/AKfycbxk8agYjcXcIi89e-Dr26lz6FFzPG8yVu6JcPik5n0X5aRevWg8GUGri-63e4Ibe7h-xA/exec';
 let db=null,usr=null,canEd=false,uid='anon';
 (async()=>{try{if(!window.claude)return;db=await claude.use('db');usr=await claude.use('user');if(usr){uid=await usr.id();canEd=await usr.canEdit()}}catch(e){}})();
-function rec(){const sv=ST.svy.filter(Boolean);return{nama:$('nm').value||'Tanpa nama',kelas:$('kl').value,game:ST.game,evaluasi:ST.quiz==null?'':ST.quiz,survei:sv.length?(sv.reduce((a,b)=>a+b,0)/sv.length).toFixed(1):'',saran:$('svc').value,pemantik:ST.pem.map(x=>x||'').join(' | '),waktu:new Date().toLocaleString('id-ID')}}
-async function finish(){const r=rec();let ok=false;try{const l=JSON.parse(localStorage.getItem('lsk')||'[]');l.push(r);localStorage.setItem('lsk',JSON.stringify(l))}catch(e){}
- try{if(SHEET_URL.startsWith('https://')){await fetch(SHEET_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(r)});ok=true}}catch(e){}
- $('fin').textContent=(ok?'Terima kasih, '+r.nama+'! Nilaimu sudah terkirim ke Google Sheets guru. ':'Pengiriman gagal (cek URL Apps Script/internet); nilai tersimpan di perangkat ini. ')+'Game: '+r.game+' · Evaluasi: '+(r.evaluasi===''?'belum':r.evaluasi)}
+
+function rec(){
+  const sv=ST.svy.filter(Boolean);
+  return {
+    nama:$('nm').value||'Tanpa nama',
+    kelas:$('kl').value,
+    game:ST.game,
+    evaluasi:ST.quiz==null?'':ST.quiz,
+    survei:sv.length?(sv.reduce((a,b)=>a+b,0)/sv.length).toFixed(1):'',
+    saran:$('svc').value,
+    pemantik:ST.pem.map(x=>x||'').join(' | '),
+    waktu:new Date().toLocaleString('id-ID')
+  };
+}
+
+async function finish(){
+  const r=rec();
+  let ok=false;
+  try{
+    const l=JSON.parse(localStorage.getItem('lsk')||'[]');
+    l.push(r);
+    localStorage.setItem('lsk',JSON.stringify(l));
+  }catch(e){}
+  try{
+    if(SHEET_URL.startsWith('https://')){
+      await fetch(SHEET_URL,{
+        method:'POST',
+        mode:'no-cors',
+        headers:{'Content-Type':'text/plain;charset=utf-8'},
+        body:JSON.stringify(r)
+      });
+      ok=true;
+    }
+  }catch(e){}
+  $('fin').textContent=(ok?'Terima kasih, '+r.nama+'! Nilaimu sudah terkirim ke Google Sheets guru. ':'Pengiriman gagal (cek URL Apps Script/internet); nilai tersimpan di perangkat ini. ')+'Game: '+r.game+' · Evaluasi: '+(r.evaluasi===''?'belum':r.evaluasi);
+}
+
 const H=['nama','kelas','game','evaluasi','survei','saran','pemantik','waktu'];
-function csv(rows){const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';return '\ufeff'+H.join(',')+'\n'+rows.map(r=>H.map(h=>q(r[h])).join(',')).join('\n')}
-async function teacher(){const box=$('tc');let rows=[];
- try{if(db&&canEd){const s=await db.collection('scores').get();s.forEach(d=>rows.push(d.data?d.data():d))}}catch(e){}
- try{rows=rows.concat(JSON.parse(localStorage.getItem('lsk')||'[]'))}catch(e){}
- if(!rows.length){box.textContent=(db&&!canEd)?'Rekap lengkap hanya dapat dilihat guru (pemilik halaman).':'Belum ada data nilai.';return}
- box.innerHTML='';const n=rows.length,avg=k=>(rows.reduce((a,r)=>a+(+r[k]||0),0)/n).toFixed(1);
- const p=document.createElement('p');p.textContent=n+' siswa · rata-rata game '+avg('game')+' · rata-rata evaluasi '+avg('evaluasi');box.appendChild(p);
- const w=document.createElement('div');w.className='wrap';const t=document.createElement('table');const hr=t.insertRow();['Nama','Kelas','Game','Evaluasi','Survei','Waktu'].forEach(h=>{const c=document.createElement('th');c.textContent=h;hr.appendChild(c)});
- rows.forEach(r=>{const tr=t.insertRow();['nama','kelas','game','evaluasi','survei','waktu'].forEach(k=>tr.insertCell().textContent=r[k]??'')});w.appendChild(t);box.appendChild(w);
- const b=document.createElement('button');b.className='btn';b.textContent='⬇ Unduh CSV (buka di Excel / Google Sheets)';b.onclick=async()=>{try{const d=await claude.use('downloads');await d.save({filename:'nilai-siklus-air.csv',data:csv(rows)})}catch(e){}};box.appendChild(b)}
+function csv(rows){
+  const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+  return '\ufeff'+H.join(',')+'\n'+rows.map(r=>H.map(h=>q(r[h])).join(',')).join('\n');
+}
+
+async function teacher(){
+  const box=$('tc');
+  box.textContent='Memuat data dari Google Sheets…';
+  let rows=[];
+
+  // 1. Ambil data online dari Google Sheets (doGet)
+  try{
+    if(SHEET_URL.startsWith('https://')){
+      const res=await fetch(SHEET_URL);
+      const data=await res.json();
+      if(Array.isArray(data)) rows=data;
+    }
+  }catch(e){
+    console.warn('Gagal memuat dari Sheets, beralih ke data lokal:',e);
+  }
+
+  // 2. Cadangan: baca dari db atau localStorage jika offline / Sheets kosong
+  if(!rows.length){
+    try{
+      if(db&&canEd){
+        const s=await db.collection('scores').get();
+        s.forEach(d=>rows.push(d.data?d.data():d));
+      }
+    }catch(e){}
+    try{
+      rows=rows.concat(JSON.parse(localStorage.getItem('lsk')||'[]'));
+    }catch(e){}
+  }
+
+  if(!rows.length){
+    box.textContent='Belum ada data nilai siswa.';
+    return;
+  }
+
+  box.innerHTML='';
+  const n=rows.length;
+  const avg=k=>(rows.reduce((a,r)=>a+(+r[k]||0),0)/n).toFixed(1);
+
+  const p=document.createElement('p');
+  p.textContent=`${n} siswa · rata-rata game ${avg('game')} · rata-rata evaluasi ${avg('evaluasi')}`;
+  box.appendChild(p);
+
+  const w=document.createElement('div');
+  w.className='wrap';
+  const t=document.createElement('table');
+  const hr=t.insertRow();
+  ['Nama','Kelas','Game','Evaluasi','Survei','Waktu'].forEach(h=>{
+    const c=document.createElement('th');
+    c.textContent=h;
+    hr.appendChild(c);
+  });
+
+  rows.forEach(r=>{
+    const tr=t.insertRow();
+    ['nama','kelas','game','evaluasi','survei','waktu'].forEach(k=>{
+      tr.insertCell().textContent=r[k]??'';
+    });
+  });
+  w.appendChild(t);
+  box.appendChild(w);
+
+  const btnRefresh=document.createElement('button');
+  btnRefresh.className='btn alt';
+  btnRefresh.textContent='↻ Segarkan Data';
+  btnRefresh.onclick=()=>teacher();
+  box.appendChild(btnRefresh);
+
+  const b=document.createElement('button');
+  b.className='btn';
+  b.textContent='⬇ Unduh CSV (buka di Excel / Google Sheets)';
+  b.onclick=()=>{
+    const blob=new Blob([csv(rows)],{type:'text/csv;charset=utf-8;'});
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);
+    a.download='nilai-siklus-air.csv';
+    a.click();
+  };
+  box.appendChild(b);
+}
 </script></body></html>

@@ -157,7 +157,7 @@ SV.forEach((q,i)=>{const d=document.createElement('div');d.className='card';cons
 
 /* ===== Simpan & Guru ===== */
 /* ISI DENGAN URL WEB APP GOOGLE APPS SCRIPT (berakhiran /exec) */
-const SHEET_URL='GANTI_DENGAN_URL_WEB_APP';
+const SHEET_URL='https://script.google.com/macros/s/AKfycbzq_yFRQWKYtJRuYwm7jUa5J-vsJszK7cKEURIO7uvf8Ra8fnTz1VKroXIiunGa9Up5/exec';
 let db=null,usr=null,canEd=false,uid='anon';
 (async()=>{try{if(!window.claude)return;db=await claude.use('db');usr=await claude.use('user');if(usr){uid=await usr.id();canEd=await usr.canEdit()}}catch(e){}})();
 function rec(){const sv=ST.svy.filter(Boolean);return{nama:$('nm').value||'Tanpa nama',kelas:$('kl').value,game:ST.game,evaluasi:ST.quiz==null?'':ST.quiz,survei:sv.length?(sv.reduce((a,b)=>a+b,0)/sv.length).toFixed(1):'',saran:$('svc').value,pemantik:ST.pem.map(x=>x||'').join(' | '),waktu:new Date().toLocaleString('id-ID')}}

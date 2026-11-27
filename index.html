@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lab Sains Interaktif Kelas 5 – UPT SD Negeri Jombok</title>
+<style>
+:root{--bg:#eef7fb;--card:#fff;--tx:#12303f;--mut:#51707f;--pri:#0a7bbd;--acc:#f59e0b;--ok:#15803d;--bad:#b91c1c;--bd:#cfe3ec;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1d27;--card:#15303f;--tx:#e8f4fa;--mut:#9dbccb;--pri:#4cb5ec;--bd:#285064}}
+:root[data-theme="dark"]{--bg:#0d1d27;--card:#15303f;--tx:#e8f4fa;--mut:#9dbccb;--pri:#4cb5ec;--bd:#285064}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif}
+header{background:linear-gradient(135deg,#0a7bbd,#14b8a6);color:#fff;padding:16px;text-align:center}
+header h1{margin:0;font-size:1.3rem}header p{margin:2px 0 0;font-size:.85rem;opacity:.9}
+nav{display:flex;gap:6px;overflow-x:auto;padding:8px;background:var(--card);border-bottom:1px solid var(--bd);position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+nav button{flex:none;border:1px solid var(--bd);background:var(--bg);color:var(--tx);border-radius:20px;padding:6px 12px;font:inherit;font-size:.85rem;cursor:pointer}
+nav button.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+main{max-width:900px;margin:0 auto;padding:12px}
+section{display:none}section.on{display:block}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin:10px 0}
+h2{margin:.2em 0 .4em;font-size:1.2rem}h3{margin:.2em 0;font-size:1rem}
+.btn{background:var(--pri);color:#fff;border:0;border-radius:10px;padding:9px 14px;font:inherit;cursor:pointer;margin:3px 3px 3px 0}
+.btn.alt{background:var(--card);color:var(--tx);border:1px solid var(--bd)}.btn.on{background:var(--acc);color:#222}
+input,textarea{width:100%;font:inherit;padding:8px;border-radius:8px;border:1px solid var(--bd);background:var(--bg);color:var(--tx)}
+textarea{min-height:60px}
+#sim{width:100%;height:340px;border-radius:14px;background:#bfe6f7;position:relative;overflow:hidden;touch-action:none}
+#sim canvas{width:100%;height:100%;display:block}
+.opt{display:block;padding:7px 10px;margin:4px 0;border:1px solid var(--bd);border-radius:8px;cursor:pointer}
+.opt.good{border-color:var(--ok);background:rgba(21,128,61,.15)}.opt.wrong{border-color:var(--bad);background:rgba(185,28,28,.12)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.mut{color:var(--mut);font-size:.9rem}.sc{font-size:1.6rem;font-weight:700;color:var(--pri)}
+.tag{display:inline-block;background:var(--acc);color:#222;border-radius:6px;padding:0 7px;font-size:.8rem;font-weight:700}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.85rem}td,th{border:1px solid var(--bd);padding:4px 6px;text-align:left}
+</style></head><body>
+<header><h1>🔬 Lab Sains Interaktif Kelas 5</h1><p>UPT SD Negeri Jombok · Tema: Siklus Air</p></header>
+<nav id="nav"></nav>
+<main>
+<section id="s0"><div class="card"><h2>Selamat datang, Peneliti Cilik! 💧</h2>
+<p>Hari ini kamu menjadi ilmuwan air. Kamu akan menjelajah simulasi 3D, menjawab pertanyaan pemantik, bermain game, mengerjakan evaluasi, dan mengisi survei.</p>
+<p><b>Tujuan:</b> menjelaskan tahapan siklus air, menganalisis sebab-akibatnya, dan mengusulkan cara menjaga air.</p>
+<label>Nama lengkap<input id="nm" placeholder="Tulis namamu"></label><br><br>
+<label>Kelas<input id="kl" value="5"></label><br>
+<button class="btn" onclick="go(1)">Mulai Petualangan ▶</button></div></section>
+
+<section id="s1"><div class="card"><h2>🌍 Simulasi 3D Siklus Air</h2>
+<p class="mut">Geser (drag) untuk memutar pemandangan. Tekan tombol untuk menyorot tiap tahap.</p>
+<div id="sim"></div>
+<div id="stb"></div>
+<div class="card" id="stinfo"></div></div></section>
+
+<section id="s2"><div class="card"><h2>🤔 Pertanyaan Pemantik</h2>
+<p class="mut">Tidak ada jawaban “salah”. Jelaskan alasanmu, lalu diskusikan dengan temanmu!</p><div id="pem"></div>
+<h3>🧪 Eksperimen / Proyek Mini: Awan dalam Toples</h3>
+<ol><li>Tuang air hangat ±3 cm ke toples bening.</li><li>Tutup dengan piring kecil berisi es batu.</li><li>Amati 3–5 menit: apa yang terbentuk di bawah piring?</li><li>Gambar hasil pengamatanmu dan hubungkan dengan tahap siklus air.</li></ol>
+<p class="mut">Proyek kreatif: rancang poster “Hemat Air di Rumah dan Sekolah”.</p></div></section>
+
+<section id="s3"><div class="card"><h2>🌱 Mengapa Kita Perlu Belajar Ini?</h2><div class="grid" id="why"></div></div></section>
+
+<section id="s4"><div class="card"><h2>🎮 Game Petualangan Air</h2>
+<p>Skor game: <span class="sc" id="gs">0</span>/100</p>
+<h3>Game 1 · Susun Urutan Siklus Air <span class="mut">(klik berurutan dari awal)</span></h3><div id="g1"></div>
+<h3>Game 2 · Tebak Tahapan Cepat</h3><div id="g2"></div></div></section>
+
+<section id="s5"><div class="card"><h2>📝 Evaluasi: 10 Soal Bernalar Kritis</h2><div id="qz"></div>
+<button class="btn" id="qb" onclick="grade()">Periksa Jawaban</button><p>Skor: <span class="sc" id="qs">–</span></p></div></section>
+
+<section id="s6"><div class="card"><h2>💬 Survei Pembelajaran</h2><div id="sv"></div>
+<label>Saranmu untuk guru<textarea id="svc"></textarea></label><br>
+<button class="btn" onclick="finish()">Kirim ke Guru ✅</button><p id="fin" class="mut"></p></div></section>
+
+<section id="s7"><div class="card"><h2>👩‍🏫 Rekap Nilai Guru</h2><div id="tc" class="mut">Memuat…</div></div></section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const $=i=>document.getElementById(i);
+const tabs=['🏠 Awal','🌍 Simulasi 3D','🤔 Pemantik','🌱 Manfaat','🎮 Game','📝 Evaluasi','💬 Survei','👩‍🏫 Guru'];
+tabs.forEach((t,i)=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>go(i);$('nav').appendChild(b)});
+function go(i){document.querySelectorAll('section').forEach((s,j)=>s.classList.toggle('on',i===j));[...$('nav').children].forEach((b,j)=>b.classList.toggle('on',i===j));scrollTo(0,0);if(i===1)resize();if(i===7)teacher()}
+go(0);
+const ST={game:0,quiz:null,svy:[],pem:[]};
+
+/* ===== 3D ===== */
+const info=[
+['☀️ Semua Tahap','Matahari memanaskan laut. Uap naik, membentuk awan, turun sebagai hujan, lalu mengalir kembali ke laut. Siklus ini berputar terus!'],
+['🌊 Evaporasi (Penguapan)','Panas matahari mengubah air laut, sungai, dan sawah menjadi uap air yang naik ke udara. Wujud: cair → gas.'],
+['☁️ Kondensasi (Pengembunan)','Di ketinggian suhu dingin. Uap air berubah menjadi titik-titik air kecil dan berkumpul menjadi awan. Wujud: gas → cair.'],
+['🌧️ Presipitasi (Hujan)','Titik air dalam awan makin besar dan berat, lalu jatuh sebagai hujan ke bumi.'],
+['🏞️ Koleksi & Infiltrasi','Air hujan mengalir di permukaan menuju sungai dan laut, sebagian meresap ke dalam tanah menjadi air tanah.']];
+let mode=0,scene,cam,ren,grp,V,R,F,cloud,yaw=0.3,drag=false,lx=0;
+function pts(n,col,sz){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(n*3),3));const p=new THREE.Points(g,new THREE.PointsMaterial({color:col,size:sz}));p.userData.s=Array.from({length:n},()=>Math.random());grp.add(p);return p}
+function init(){
+ const el=$('sim');scene=new THREE.Scene();cam=new THREE.PerspectiveCamera(50,1,.1,100);cam.position.set(0,4.5,12);cam.lookAt(0,1.6,0);
+ ren=new THREE.WebGLRenderer({antialias:true,alpha:true});el.appendChild(ren.domElement);
+ scene.add(new THREE.AmbientLight(0xffffff,.7));const dl=new THREE.DirectionalLight(0xffffff,.8);dl.position.set(-5,8,6);scene.add(dl);
+ grp=new THREE.Group();scene.add(grp);
+ const m=(c)=>new THREE.MeshLambertMaterial({color:c});
+ const sea=new THREE.Mesh(new THREE.BoxGeometry(9,.3,6),m(0x1e88e5));sea.position.set(-4,-.15,0);grp.add(sea);
+ const land=new THREE.Mesh(new THREE.BoxGeometry(8,.3,6),m(0x6aa84f));land.position.set(5,-.15,0);grp.add(land);
+ const mt=new THREE.Mesh(new THREE.ConeGeometry(2.2,3,6),m(0x8d6e63));mt.position.set(5.5,1.5,0);grp.add(mt);
+ const sn=new THREE.Mesh(new THREE.ConeGeometry(.7,.9,6),m(0xffffff));sn.position.set(5.5,2.7,0);grp.add(sn);
+ for(let i=0;i<4;i++){const t=new THREE.Group();const tr=new THREE.Mesh(new THREE.CylinderGeometry(.08,.1,.6),m(0x5d4037));tr.position.y=.3;const lf=new THREE.Mesh(new THREE.ConeGeometry(.35,.8,6),m(0x2e7d32));lf.position.y=.9;t.add(tr,lf);t.position.set(2+i*.7,0,1.8-(i%2)*.8);grp.add(t)}
+ const sun=new THREE.Mesh(new THREE.SphereGeometry(.8,24,24),new THREE.MeshBasicMaterial({color:0xffc400}));sun.position.set(-6.5,5.8,-1);grp.add(sun);
+ cloud=new THREE.Group();[[0,0,.9],[1,.2,.7],[-1,.1,.7],[.4,.5,.6]].forEach(a=>{const s=new THREE.Mesh(new THREE.SphereGeometry(a[2],16,16),new THREE.MeshLambertMaterial({color:0xffffff,transparent:true,opacity:.95}));s.position.set(a[0],a[1],0);cloud.add(s)});cloud.position.set(1.5,4.6,0);grp.add(cloud);
+ V=pts(160,0xffffff,.14);R=pts(180,0x1565c0,.13);F=pts(90,0x0d47a1,.15);
+ const st=$('stb');info.forEach((x,i)=>{const b=document.createElement('button');b.className='btn alt';b.textContent=x[0];b.onclick=()=>setMode(i);st.appendChild(b)});setMode(0);
+ const c=ren.domElement;c.onpointerdown=e=>{drag=true;lx=e.clientX};addEventListener('pointerup',()=>drag=false);c.onpointermove=e=>{if(drag){yaw+=(e.clientX-lx)*.01;lx=e.clientX}};
+ resize();loop();
+}
+function setMode(i){mode=i;[...$('stb').children].forEach((b,j)=>b.classList.toggle('on',i===j));$('stinfo').innerHTML='<h3></h3><p></p>';$('stinfo').children[0].textContent=info[i][0];$('stinfo').children[1].textContent=info[i][1]}
+function resize(){if(!ren)return;const e=$('sim');if(!e.clientWidth)return;ren.setSize(e.clientWidth,e.clientHeight);cam.aspect=e.clientWidth/e.clientHeight;cam.updateProjectionMatrix()}
+addEventListener('resize',resize);
+function loop(){requestAnimationFrame(loop);if(!drag&&mode===0)yaw+=.002;grp.rotation.y=Math.max(-1.2,Math.min(1.2,Math.sin(yaw)*1.0));
+ const on=[mode===0||mode===1,mode===0||mode===2,mode===0||mode===3,mode===0||mode===4];
+ V.visible=on[0];R.visible=on[2];F.visible=on[3];cloud.scale.setScalar(on[1]?1+.06*Math.sin(Date.now()/400):.8);
+ const t=Date.now()/1000;
+ let a=V.geometry.attributes.position,s=V.userData.s;for(let i=0;i<s.length;i++){const p=((t*.12+s[i])%1);a.setXYZ(i,-7+s[i]*5+p*7,.2+p*4.3,(s[i]*7%1-.5)*4)}a.needsUpdate=true;
+ a=R.geometry.attributes.position;s=R.userData.s;for(let i=0;i<s.length;i++){const p=((t*.45+s[i]*3)%1);a.setXYZ(i,.2+(s[i]*5%1)*4,4.3-p*4.3,(s[i]*11%1-.5)*3.5)}a.needsUpdate=true;
+ a=F.geometry.attributes.position;s=F.userData.s;for(let i=0;i<s.length;i++){const p=((t*.15+s[i])%1);a.setXYZ(i,5-p*9,Math.max(.1,2.6*(1-p*1.6)),(s[i]*13%1-.5)*3+.0)}a.needsUpdate=true;
+ ren.render(scene,cam)}
+init();
+
+/* ===== Pemantik ===== */
+const PQ=['Jika matahari tidak pernah bersinar, apa yang terjadi pada hujan? Jelaskan alasanmu!','Mengapa air laut yang asin bisa menjadi hujan yang tawar? Apa yang “tertinggal” di laut?','Bagaimana jika hutan di pegunungan ditebang? Apa dampaknya pada banjir dan sumber air desa?','Rancanglah satu ide kreatif untuk menghemat dan menjaga air di sekolahmu.'];
+PQ.forEach((q,i)=>{const d=document.createElement('div');d.className='card';const p=document.createElement('b');p.textContent=(i+1)+'. '+q;const t=document.createElement('textarea');t.oninput=()=>ST.pem[i]=t.value;d.append(p,t);$('pem').appendChild(d)});
+[['💦 Air bersih terjaga','Memahami siklus air membantu kita tahu dari mana air sumur dan sungai berasal, sehingga kita tidak mencemarinya.'],['🌾 Pertanian & pangan','Petani bergantung pada hujan dan irigasi. Dengan memahami siklus, kita bisa memperkirakan musim tanam.'],['🌊 Mencegah banjir & kekeringan','Menanam pohon membantu air meresap ke tanah, mengurangi banjir dan menyimpan air untuk musim kemarau.'],['🔬 Berpikir seperti ilmuwan','Kamu belajar mengamati, bertanya, bereksperimen, dan menarik kesimpulan, kemampuan yang berguna seumur hidup.']].forEach(x=>{const d=document.createElement('div');d.className='card';d.innerHTML='<h3></h3><p></p>';d.children[0].textContent=x[0];d.children[1].textContent=x[1];$('why').appendChild(d)});
+
+/* ===== Game ===== */
+let g1s=0,g1e=0,g1n=0,g2s=0,g2i=0;
+const steps=['Matahari memanaskan air','Evaporasi: air menjadi uap','Kondensasi: uap menjadi awan','Presipitasi: hujan turun','Koleksi: air mengalir ke sungai & laut'];
+function gsc(){ST.game=Math.max(0,Math.min(50,g1s*10-g1e*5))+g2s*10;$('gs').textContent=ST.game}
+function g1(){const box=$('g1');box.innerHTML='';g1n=0;g1s=0;g1e=0;const o=steps.map((s,i)=>[s,i]).sort(()=>Math.random()-.5);o.forEach(([s,i])=>{const b=document.createElement('button');b.className='btn alt';b.textContent=s;b.onclick=()=>{if(b.disabled)return;if(i===g1n){g1n++;g1s++;b.disabled=true;b.className='btn';b.textContent=g1n+'. '+s}else{g1e++;b.classList.add('on');setTimeout(()=>b.classList.remove('on'),400)}gsc();if(g1n===5)msg.textContent='🎉 Urutan benar! Salah klik: '+g1e};box.appendChild(b)});const msg=document.createElement('p');msg.className='mut';box.appendChild(msg);const r=document.createElement('button');r.className='btn alt';r.textContent='↻ Ulang';r.onclick=()=>{g1()};box.appendChild(r)}
+const Q2=[['Baju basah menjadi kering di bawah terik matahari.',0],['Tetesan embun muncul di luar gelas es.',1],['Air jatuh dari awan mendung.',2],['Air hujan masuk ke tanah dan mengisi sumur.',3],['Air sungai menguap saat siang yang panas.',0]];
+const N2=['Evaporasi','Kondensasi','Presipitasi','Koleksi/Infiltrasi'];
+function g2(){const b=$('g2');b.innerHTML='';if(g2i>=Q2.length){b.innerHTML='<p>🏆 Selesai! Skor tebak: '+g2s*10+'/50</p>';const r=document.createElement('button');r.className='btn alt';r.textContent='↻ Ulang';r.onclick=()=>{g2i=0;g2s=0;g2();gsc()};b.appendChild(r);return}
+ const p=document.createElement('p');p.textContent=(g2i+1)+'/5 · '+Q2[g2i][0];b.appendChild(p);N2.forEach((n,i)=>{const x=document.createElement('button');x.className='btn alt';x.textContent=n;x.onclick=()=>{if(i===Q2[g2i][1])g2s++;g2i++;gsc();g2()};b.appendChild(x)})}
+g1();g2();
+
+/* ===== Evaluasi ===== */
+const QZ=[
+['Baju dijemur di bawah matahari kering lebih cepat daripada di tempat teduh. Penjelasan yang paling tepat?',['Panas mempercepat evaporasi air pada baju','Matahari menambah air ke baju','Baju menyerap embun'],0,'Panas matahari memberi energi sehingga air lebih cepat menguap.'],
+['Pada eksperimen toples, titik air muncul di bawah piring es. Apa kesimpulan yang paling masuk akal?',['Es bocor ke bawah','Uap air hangat mendingin lalu mengembun','Air di toples berubah menjadi es'],1,'Uap naik, bertemu permukaan dingin, lalu berkondensasi, seperti pembentukan awan.'],
+['Kota X sering banjir setelah hutan di hulunya gundul. Mengapa?',['Hujan menjadi lebih banyak','Tanah tanpa pohon sulit menyerap air sehingga limpasan meningkat','Sungai menjadi lebih dalam'],1,'Akar pohon membantu infiltrasi; tanpa itu air langsung mengalir ke hilir.'],
+['Air laut asin, tetapi air hujan tawar. Mengapa?',['Garam ikut naik saat penguapan','Garam tertinggal di laut saat air menguap','Awan membuang garamnya'],1,'Saat evaporasi hanya molekul air yang naik; garam tertinggal.'],
+['Mana pernyataan yang BENAR tentang siklus air?',['Air bumi berkurang setiap hujan','Air terus berpindah wujud dan tempat, jumlahnya relatif tetap','Siklus air berhenti saat malam'],1,'Air bersirkulasi terus-menerus; yang berubah adalah tempat dan wujudnya.'],
+['Seorang petani menanam padi di musim kemarau panjang. Informasi siklus air apa yang paling ia butuhkan?',['Perkiraan musim hujan dan sumber air irigasi','Warna awan saat sore','Jumlah bintang'],0,'Prediksi hujan dan cadangan air menentukan keberhasilan tanam.'],
+['Awan bisa terbentuk di ketinggian karena…',['Suhu udara di atas lebih dingin sehingga uap mengembun','Angin membawa air laut ke atas','Matahari lebih dekat'],0,'Pendinginan menyebabkan kondensasi.'],
+['Sekolah membuang sampah ke selokan. Dampak pada siklus air yang paling mungkin?',['Tidak ada dampak','Air tercemar mengalir ke sungai dan menurunkan kualitas sumber air','Hujan berhenti'],1,'Pencemar ikut mengalir bersama air ke sungai dan tanah.'],
+['Bagian mana dari siklus air yang membuat air TANAH terisi kembali?',['Infiltrasi (peresapan)','Kondensasi','Evaporasi'],0,'Air hujan meresap melalui tanah menjadi air tanah.'],
+['Mana ide paling efektif untuk menjaga ketersediaan air di desa?',['Menanam pohon & membuat lubang resapan','Menebang pohon dekat sungai','Membiarkan keran menyala'],0,'Pohon dan lubang resapan membantu air meresap dan tersimpan.']];
+const qa=[];
+QZ.forEach((q,i)=>{const d=document.createElement('div');d.className='card';const t=document.createElement('b');t.textContent=(i+1)+'. '+q[0];d.appendChild(t);q[1].forEach((o,j)=>{const l=document.createElement('label');l.className='opt';const r=document.createElement('input');r.type='radio';r.name='q'+i;r.style.width='auto';r.onchange=()=>qa[i]=j;l.append(r,' '+o);d.appendChild(l)});const e=document.createElement('p');e.className='mut';e.id='e'+i;d.appendChild(e);$('qz').appendChild(d)});
+function grade(){let s=0;QZ.forEach((q,i)=>{const ok=qa[i]===q[2];if(ok)s++;document.querySelectorAll('[name=q'+i+']').forEach((r,j)=>{r.parentNode.classList.toggle('good',j===q[2]);r.parentNode.classList.toggle('wrong',j===qa[i]&&!ok);r.disabled=true});$('e'+i).textContent=(ok?'✅ ':'❌ ')+q[3]});ST.quiz=s*10;$('qs').textContent=ST.quiz+'/100';$('qb').disabled=true}
+
+/* ===== Survei ===== */
+const SV=['Pembelajaran hari ini menyenangkan.','Simulasi 3D membantu saya memahami siklus air.','Saya mengerti manfaat belajar siklus air untuk kehidupan.','Game membuat saya semangat belajar.','Saya berani bertanya dan berpendapat saat diskusi.'];
+const EM=['😞','😐','🙂','😍'];
+SV.forEach((q,i)=>{const d=document.createElement('div');d.className='card';const p=document.createElement('b');p.textContent=(i+1)+'. '+q;d.append(p,document.createElement('br'));EM.forEach((e,j)=>{const b=document.createElement('button');b.className='btn alt';b.textContent=e;b.onclick=()=>{ST.svy[i]=j+1;[...d.querySelectorAll('button')].forEach((x,k)=>x.classList.toggle('on',k===j))};d.appendChild(b)});$('sv').appendChild(d)});
+
+/* ===== Simpan & Guru ===== */
+/* ISI DENGAN URL WEB APP GOOGLE APPS SCRIPT (berakhiran /exec) */
+const SHEET_URL='GANTI_DENGAN_URL_WEB_APP';
+let db=null,usr=null,canEd=false,uid='anon';
+(async()=>{try{if(!window.claude)return;db=await claude.use('db');usr=await claude.use('user');if(usr){uid=await usr.id();canEd=await usr.canEdit()}}catch(e){}})();
+function rec(){const sv=ST.svy.filter(Boolean);return{nama:$('nm').value||'Tanpa nama',kelas:$('kl').value,game:ST.game,evaluasi:ST.quiz==null?'':ST.quiz,survei:sv.length?(sv.reduce((a,b)=>a+b,0)/sv.length).toFixed(1):'',saran:$('svc').value,pemantik:ST.pem.map(x=>x||'').join(' | '),waktu:new Date().toLocaleString('id-ID')}}
+async function finish(){const r=rec();let ok=false;try{const l=JSON.parse(localStorage.getItem('lsk')||'[]');l.push(r);localStorage.setItem('lsk',JSON.stringify(l))}catch(e){}
+ try{if(SHEET_URL.startsWith('https://')){await fetch(SHEET_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(r)});ok=true}}catch(e){}
+ $('fin').textContent=(ok?'Terima kasih, '+r.nama+'! Nilaimu sudah terkirim ke Google Sheets guru. ':'Pengiriman gagal (cek URL Apps Script/internet); nilai tersimpan di perangkat ini. ')+'Game: '+r.game+' · Evaluasi: '+(r.evaluasi===''?'belum':r.evaluasi)}
+const H=['nama','kelas','game','evaluasi','survei','saran','pemantik','waktu'];
+function csv(rows){const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';return '\ufeff'+H.join(',')+'\n'+rows.map(r=>H.map(h=>q(r[h])).join(',')).join('\n')}
+async function teacher(){const box=$('tc');let rows=[];
+ try{if(db&&canEd){const s=await db.collection('scores').get();s.forEach(d=>rows.push(d.data?d.data():d))}}catch(e){}
+ try{rows=rows.concat(JSON.parse(localStorage.getItem('lsk')||'[]'))}catch(e){}
+ if(!rows.length){box.textContent=(db&&!canEd)?'Rekap lengkap hanya dapat dilihat guru (pemilik halaman).':'Belum ada data nilai.';return}
+ box.innerHTML='';const n=rows.length,avg=k=>(rows.reduce((a,r)=>a+(+r[k]||0),0)/n).toFixed(1);
+ const p=document.createElement('p');p.textContent=n+' siswa · rata-rata game '+avg('game')+' · rata-rata evaluasi '+avg('evaluasi');box.appendChild(p);
+ const w=document.createElement('div');w.className='wrap';const t=document.createElement('table');const hr=t.insertRow();['Nama','Kelas','Game','Evaluasi','Survei','Waktu'].forEach(h=>{const c=document.createElement('th');c.textContent=h;hr.appendChild(c)});
+ rows.forEach(r=>{const tr=t.insertRow();['nama','kelas','game','evaluasi','survei','waktu'].forEach(k=>tr.insertCell().textContent=r[k]??'')});w.appendChild(t);box.appendChild(w);
+ const b=document.createElement('button');b.className='btn';b.textContent='⬇ Unduh CSV (buka di Excel / Google Sheets)';b.onclick=async()=>{try{const d=await claude.use('downloads');await d.save({filename:'nilai-siklus-air.csv',data:csv(rows)})}catch(e){}};box.appendChild(b)}
+</script></body></html>
